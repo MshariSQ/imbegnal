@@ -41,11 +41,9 @@ test("each quota scope has its own wording and actions", () => {
   const reset = "2030-01-02T00:00:00Z";
   const user = describeError(new LabApiError(429, "quota_exceeded", { error: "quota_exceeded", scope: "user", resetAt: reset }), ctx({ quota: { plan: "free", used: 50, limit: 50, remaining: 0, resetAt: reset, perMinute: 10 } }));
   assert.equal(user.kind, "quota");
-  assert.ok(user.actions.includes("pricing"));
+  assert.ok(!(user.actions as string[]).includes("pricing"));
   assert.match(user.body, /resets around/);
 
-  const pro = describeError(new LabApiError(429, "quota_exceeded", { error: "quota_exceeded", scope: "user", resetAt: reset }), ctx({ quota: { plan: "pro", used: 500, limit: 500, remaining: 0, resetAt: reset, perMinute: 30 } }));
-  assert.ok(!pro.actions.includes("pricing"));
 
   const global = describeError(new LabApiError(429, "quota_exceeded", { error: "quota_exceeded", scope: "global" }), ctx({ browserFallback: true }));
   assert.equal(global.kind, "global");

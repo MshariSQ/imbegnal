@@ -50,7 +50,6 @@ export default function Navbar() {
     { label: tx.nav.roadmaps, href: "/roadmaps/" },
     { label: tx.nav.certifications, href: "/certifications/" },
     { label: tx.nav.resources, href: "/resources/" },
-    { label: tx.nav.pricing, href: "/pricing/" },
   ];
   const under = (prefix: string) => pathname.startsWith(prefix.replace(/\/$/, ""));
   // A course map (/roadmaps/<track-id>/) is part of its course: Courses, not Career paths.

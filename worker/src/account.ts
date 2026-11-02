@@ -80,7 +80,7 @@ async function legacyEmailRekeyStatements(env: Env, id: string): Promise<D1Prepa
 // ── POST /api/event ───────────────────────────────────────────────────────────
 // Anonymous product analytics: an event name from a fixed list, a random
 // browser id and a short label. No IP, no account id, no cookies.
-const EVENTS = new Set(["lesson_start", "lesson_done", "ai_question", "auth", "pricing_view", "pro_click"]);
+const EVENTS = new Set(["lesson_start", "lesson_done", "ai_question", "auth"]);
 const ANON_RE = /^[0-9a-f-]{36}$/;
 
 export async function handleEvent(req: Request, env: Env, origin: string): Promise<Response> {

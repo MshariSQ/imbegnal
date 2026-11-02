@@ -27,7 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...roadmaps.map((r) => url(`/roadmaps/${r.id}/`, 0.5)),
     url("/certifications/", 0.6),
     url("/resources/", 0.5),
-    url("/pricing/", 0.5),
     url("/about/", 0.4),
     url("/privacy/", 0.2),
     url("/terms/", 0.2),

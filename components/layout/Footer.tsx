@@ -16,7 +16,6 @@ export default function Footer() {
       { label: fl.roadmaps, href: `${BASE}/roadmaps/` },
       { label: fl.certifications, href: `${BASE}/certifications/` },
       { label: tx.nav.resources, href: `${BASE}/resources/` },
-      { label: tx.nav.pricing, href: `${BASE}/pricing/` },
       { label: fl.about, href: `${BASE}/about/` },
     ],
     // Course pages (the course maps at /roadmaps/<track>/ stay reachable from each course)

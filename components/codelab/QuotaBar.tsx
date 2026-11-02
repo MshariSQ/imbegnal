@@ -1,14 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { Gauge } from "lucide-react";
 import type { QuotaInfo } from "../../shared/api";
 import { useLang } from "@/lib/lang-context";
 import { useNow } from "@/lib/codelab/clock";
 import { fill, formatResetTime, intlLocale } from "@/lib/codelab/format";
-import { focusRing } from "./ui";
 
-/** "37 of 50 runs left today · resets at 03:00", plus a Pro nudge when the allowance runs low. */
+/** "37 of 50 runs left today · resets at 03:00". */
 export default function QuotaBar({ quota }: { quota: QuotaInfo }) {
   const { tx, lang } = useLang();
   const q = tx.codelab.quota;
@@ -24,11 +22,6 @@ export default function QuotaBar({ quota }: { quota: QuotaInfo }) {
       <span className="rounded-full border border-line px-2 py-px text-[11px] font-semibold text-fg-soft">
         {fill(q.plan, { plan: quota.plan === "pro" ? q.pro : q.free })}
       </span>
-      {low && quota.plan !== "pro" && (
-        <Link href="/pricing/" className={`font-semibold text-emerald-400 hover:underline ${focusRing}`}>
-          {q.pro_cta}
-        </Link>
-      )}
     </p>
   );
 }

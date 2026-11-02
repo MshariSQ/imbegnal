@@ -21,7 +21,6 @@ export const translations = {
       profile: "Profile",
       learn: "Courses",
       dashboard: "Dashboard",
-      pricing: "Pricing",
       resources: "Resources",
       login: "Log in",
       startFree: "Start free",
@@ -120,7 +119,7 @@ export const translations = {
         roadmaps: { title: "Career Paths", desc: "Pick a job role and follow its courses in order, from beginner to advanced — progress in a course counts in every path that includes it." },
         certifications: { title: "Real Certifications", desc: "Curated certifications with real prices, difficulty ratings, and direct links to official exam pages." },
         courses: { title: "Curated Courses", desc: "Hand-picked free and paid courses from Google, Harvard, IBM, and the best educators online." },
-        free: { title: "Completely Free", desc: "Every course, lesson, exercise and quiz is free and open source, and will stay that way. An optional Pro plan will add extra AI capacity and conveniences — learning itself is never paywalled. No ads." },
+        free: { title: "Completely Free", desc: "Every course, lesson, exercise and quiz is free and open source, and will stay that way. No paywalls, no ads." },
       },
     },
     roadmap: {
@@ -238,7 +237,6 @@ export const translations = {
       profile: "الملف الشخصي",
       learn: "الدورات",
       dashboard: "لوحتي",
-      pricing: "الأسعار",
       resources: "الموارد",
       login: "تسجيل الدخول",
       startFree: "ابدأ مجاناً",
@@ -337,7 +335,7 @@ export const translations = {
         roadmaps: { title: "مسارات مهنية", desc: "اختر دوراً وظيفياً واتبع دوراته بالترتيب من المبتدئ إلى المتقدم — والتقدم في أي دورة يُحتسب في كل مسار يتضمنها." },
         certifications: { title: "شهادات حقيقية", desc: "شهادات مختارة بأسعار حقيقية وتقييمات للصعوبة وروابط مباشرة لصفحات الامتحانات الرسمية." },
         courses: { title: "دورات مختارة", desc: "دورات مجانية ومدفوعة مختارة يدوياً من Google وHarvard وIBM وأفضل المعلمين عبر الإنترنت." },
-        free: { title: "مجاني تماماً", desc: "كل دورة ودرس وتمرين واختبار مجاني ومفتوح المصدر وسيبقى كذلك. ستضيف باقة برو الاختيارية سعة ذكاء اصطناعي إضافية وميزات مريحة — أما التعلّم نفسه فلن يُحجب خلف الدفع. بلا إعلانات." },
+        free: { title: "مجاني تماماً", desc: "كل دورة ودرس وتمرين واختبار مجاني ومفتوح المصدر وسيبقى كذلك. بلا اشتراكات وبلا إعلانات." },
       },
     },
     roadmap: {

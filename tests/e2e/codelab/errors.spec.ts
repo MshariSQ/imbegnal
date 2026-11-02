@@ -54,7 +54,7 @@ describe("Code Lab: every failure has its own, actionable message", () => {
     }, api);
   });
 
-  it("daily quota exhausted: reset time, Pro link and the browser alternative for JavaScript", async () => {
+  it("daily quota exhausted: reset time and the browser alternative for JavaScript, no upsell", async () => {
     const api = failWith({ status: 429, body: { error: "quota_exceeded", scope: "user", resetAt: "2030-01-02T00:00:00.000Z" } });
     await withPage(s, { signedIn: true }, async (h) => {
       await openLab(h, s.site, "lang=javascript");
@@ -64,12 +64,12 @@ describe("Code Lab: every failure has its own, actionable message", () => {
       const t = await a.innerText();
       assert.match(t, /Daily run limit reached/);
       assert.match(t, /resets/);
-      assert.equal(await a.getByRole("link", { name: "See Pro" }).getAttribute("href"), "/pricing/");
+      assert.equal(await a.locator('a[href="/pricing/"]').count(), 0);
       assert.equal(await a.getByRole("button", { name: "Run in my browser instead" }).count(), 1);
     }, api);
   });
 
-  it("the shared server capacity is used up: its own wording, no Pro upsell", async () => {
+  it("the shared server capacity is used up: its own wording", async () => {
     const api = failWith({ status: 429, body: { error: "quota_exceeded", scope: "global" } });
     await withPage(s, { signedIn: true }, async (h) => {
       await openLab(h, s.site, "lang=java");
@@ -77,7 +77,6 @@ describe("Code Lab: every failure has its own, actionable message", () => {
       const a = alertText(h.page);
       await a.waitFor();
       assert.match(await a.innerText(), /at capacity today/);
-      assert.equal(await a.getByRole("link", { name: "See Pro" }).count(), 0);
     }, api);
   });
 
@@ -201,7 +200,7 @@ describe("Code Lab: every failure has its own, actionable message", () => {
     }, api);
   });
 
-  it("low quota nudges towards Pro; Pro users get no nudge", async () => {
+  it("low quota shows the count and no upsell link", async () => {
     const low = new MockApi();
     low.quota = quotaInfo({ used: 48, remaining: 2 });
     await withPage(s, { signedIn: true }, async (h) => {
@@ -209,16 +208,7 @@ describe("Code Lab: every failure has its own, actionable message", () => {
       const q = h.page.getByTestId("quota");
       await q.waitFor();
       assert.match(await q.innerText(), /2 of 50 runs left today/);
-      assert.equal(await q.getByRole("link", { name: "Pro raises the daily limit." }).getAttribute("href"), "/pricing/");
-    }, low);
-    const pro = new MockApi();
-    pro.quota = quotaInfo({ plan: "pro", used: 498, remaining: 2, limit: 500 });
-    await withPage(s, { signedIn: true }, async (h) => {
-      await openLab(h, s.site);
-      const q = h.page.getByTestId("quota");
-      await q.waitFor();
-      assert.match(await q.innerText(), /Pro plan/);
       assert.equal(await q.getByRole("link").count(), 0);
-    }, pro);
+    }, low);
   });
 });

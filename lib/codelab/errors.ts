@@ -27,7 +27,7 @@ export type ProblemKind =
   | "python_load"
   | "unknown";
 
-export type ProblemAction = "signin" | "browser" | "pricing" | "retry";
+export type ProblemAction = "signin" | "browser" | "retry";
 
 export interface Problem {
   kind: ProblemKind;
@@ -46,7 +46,7 @@ export interface ErrorContext {
   signedIn: boolean;
   /** The language has an in-browser runtime that can replace the server. */
   browserFallback: boolean;
-  /** Last quota seen, to decide whether to mention Pro. */
+  /** Last quota seen. */
   quota?: QuotaInfo | null;
   now: number;
   /** Concurrent run limit (documented default 2). */
@@ -163,7 +163,7 @@ function describeQuotaError(err: LabApiError, ctx: ErrorContext): Problem {
         kind: "quota",
         title: p.quotaUserTitle,
         body: fill(p.quotaUserBody, { reset: reset || "" }).replace(/\s+\./, "."),
-        actions: [...browser, ...(ctx.quota?.plan === "pro" ? [] : (["pricing"] as ProblemAction[]))],
+        actions: [...browser],
       };
   }
 }

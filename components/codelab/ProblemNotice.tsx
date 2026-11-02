@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AlertTriangle, CircleSlash, Hourglass, LogIn, RotateCw, ServerCrash, Sparkles, WifiOff, Globe } from "lucide-react";
+import { AlertTriangle, CircleSlash, Hourglass, LogIn, RotateCw, ServerCrash, WifiOff, Globe } from "lucide-react";
 import type { Problem, ProblemKind } from "@/lib/codelab/errors";
 import { fill } from "@/lib/codelab/format";
 import { loginHref } from "@/lib/codelab/nav";
@@ -92,12 +92,6 @@ export default function ProblemNotice({
                 <RotateCw size={15} aria-hidden="true" />
                 {tx.codelab.retry}
               </button>
-            )}
-            {has("pricing") && (
-              <Link href="/pricing/" className={btnGhost}>
-                <Sparkles size={15} aria-hidden="true" />
-                {tx.codelab.seePlans}
-              </Link>
             )}
           </div>
         </div>

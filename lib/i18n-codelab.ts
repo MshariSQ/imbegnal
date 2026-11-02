@@ -18,7 +18,6 @@ export const codelabEn = {
     copied: "Copied",
     retry: "Try again",
     signIn: "Sign in",
-    seePlans: "See Pro",
     guestNote: "Guest mode: JavaScript, Python and Web run in your browser. Sign in to run all 14 languages on our servers.",
     toolbar: {
       run: "Run",
@@ -184,7 +183,6 @@ export const codelabEn = {
       free: "Free",
       pro: "Pro",
       low: "Running low?",
-      pro_cta: "Pro raises the daily limit.",
       loading: "Checking your quota…",
       refresh: "Refresh quota",
     },
@@ -337,7 +335,6 @@ export const codelabAr: CodelabTx = {
     copied: "تم النسخ",
     retry: "حاول مجدداً",
     signIn: "تسجيل الدخول",
-    seePlans: "اعرف باقة Pro",
     guestNote: "وضع الزائر: تعمل JavaScript وPython وWeb داخل متصفحك. سجّل الدخول لتشغيل اللغات الأربع عشرة على خوادمنا.",
     toolbar: {
       run: "تشغيل",
@@ -503,7 +500,6 @@ export const codelabAr: CodelabTx = {
       free: "المجانية",
       pro: "Pro",
       low: "اقتربت من النفاد؟",
-      pro_cta: "باقة Pro ترفع الحد اليومي.",
       loading: "جارٍ فحص حصتك…",
       refresh: "تحديث الحصة",
     },

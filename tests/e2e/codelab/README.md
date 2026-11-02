@@ -44,7 +44,7 @@ Chromium is taken from `PLAYWRIGHT_CHROMIUM_EXECUTABLE`, else `$PLAYWRIGHT_BROWS
 | File | Covers |
 | --- | --- |
 | `run.spec.ts` | Hello World (stdout/stderr, status line, quota), Ctrl/Cmd+Enter, stdin, compile and runtime errors, timeout and truncation, Stop, long lines |
-| `errors.spec.ts` | 401, every quota/rate/concurrency scope, runner down (with the in-browser fallback), suspended, offline, unavailable language, unsupported, Pro nudge |
+| `errors.spec.ts` | 401, every quota/rate/concurrency scope, runner down (with the in-browser fallback), suspended, offline, unavailable language, unsupported, no upsell |
 | `browser.spec.ts` | JS / Python (Pyodide) / Web runners for real: console capture, error lines, hard timeouts, output cap, sandbox isolation, guest history |
 | `history-share.spec.ts` | Server history paging and reopening, share dialog, read-only permalink, fork flow, 404s |
 | `deeplinks.spec.ts` | `?ex=`, `?demo=`, `?ch=`, `?lang=` with fabricated fixtures, graded runs, hints/solution, XP, submit |

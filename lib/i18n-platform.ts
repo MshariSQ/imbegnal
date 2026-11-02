@@ -1,6 +1,6 @@
 /**
  * Strings for the study-platform features (auth, dashboard, courses, lesson
- * player, notes, AI tutor, pricing). Merged into `translations` in i18n.ts.
+ * player, notes, AI tutor). Merged into `translations` in i18n.ts.
  * `platformAr` is type-checked against `platformEn`, so a missing Arabic key
  * is a compile error.
  */
@@ -166,7 +166,7 @@ export const platformEn = {
     clear: "New chat",
     suggestions: ["Explain this lesson like I'm 10", "Give me a real-world example", "Quiz me with 3 questions", "What are common mistakes here?"],
     signInRequired: "Sign in to use the AI tutor — it's free for 20 questions a day.",
-    limitReached: "You've used today's free AI questions — they reset at 3:00 AM Riyadh time. Pro (coming soon) will raise the limit.",
+    limitReached: "You've used today's free AI questions — they reset at 3:00 AM Riyadh time.",
     capacity: "The AI tutor has reached today's shared capacity. It resets at 3:00 AM Riyadh time — please try again then.",
     unavailable: "The AI tutor is unavailable right now. Please try again later.",
     suspended: "Your account is suspended, so the AI tutor is unavailable. If you think this is a mistake, open an issue on GitHub.",
@@ -217,32 +217,6 @@ export const platformEn = {
     resourcesText: "Every course map links to the best free videos, books and official docs, and the external resources and certification guides list real prices.",
     ctaTitle: "Your next skill is one lesson away",
     ctaText: "Join learners building real skills — free, open source, and made for you.",
-  },
-  pricing: {
-    eyebrow: "Pricing",
-    title: "Learning should be accessible",
-    subtitle: "Every course, lesson and exercise is free forever. Pro unlocks more AI and power features — and funds the open-source project.",
-    monthly: "Monthly",
-    yearly: "Yearly",
-    save: "Save 30%",
-    perMonth: "/mo",
-    billedYearly: "billed yearly",
-    current: "Current plan",
-    getStarted: "Start learning free",
-    upgrade: "Join the Pro waitlist",
-    teams: "Contact us",
-    comingSoon: "Coming soon",
-    plans: [
-      { id: "free", name: "Free", price: 0, desc: "Everything you need to learn.", features: ["All courses & lessons", "Interactive code exercises", "Quizzes & progress tracking", "Notes synced to your account", "AI tutor — 20 questions/day"] },
-      { id: "pro", name: "Pro", price: 6, desc: "For serious learners.", features: ["Everything in Free", "AI tutor — 200 questions/day", "AI-generated practice quizzes", "Downloadable certificates", "Priority access to new tracks"] },
-      { id: "teams", name: "Teams & Schools", price: -1, desc: "For classrooms and bootcamps.", features: ["Everything in Pro", "Cohort progress dashboard", "Custom learning paths", "SSO & invoicing"] },
-    ],
-    faqTitle: "Questions",
-    faq: [
-      { q: "Will the courses stay free?", a: "Yes. All lessons, exercises and quizzes are free and open source (MIT). Pro only adds extra AI capacity and convenience features." },
-      { q: "Do I need an account?", a: "No. You can learn as a guest — progress is stored on your device. An account syncs it across devices and enables the AI tutor." },
-      { q: "Is Arabic fully supported?", a: "Every lesson, quiz and the whole interface are available in Arabic with full right-to-left layout." },
-    ],
   },
 };
 
@@ -403,7 +377,7 @@ export const platformAr: PlatformTx = {
     clear: "محادثة جديدة",
     suggestions: ["اشرح الدرس كأنني في العاشرة", "أعطني مثالاً من الواقع", "اختبرني بثلاثة أسئلة", "ما الأخطاء الشائعة هنا؟"],
     signInRequired: "سجّل الدخول لاستخدام المدرّس الذكي — مجاني حتى 20 سؤالاً يومياً.",
-    limitReached: "استخدمت أسئلة اليوم المجانية — تُعاد الساعة 3:00 صباحاً بتوقيت الرياض. ستزيد باقة برو (قريباً) الحد.",
+    limitReached: "استخدمت أسئلة اليوم المجانية — تُعاد الساعة 3:00 صباحاً بتوقيت الرياض.",
     capacity: "وصل المدرّس الذكي إلى سعته اليومية المشتركة. يُعاد التعيين الساعة 3:00 صباحاً بتوقيت الرياض — حاول حينها.",
     unavailable: "المدرّس الذكي غير متاح حالياً. حاول لاحقاً.",
     suspended: "حسابك موقوف، لذلك المدرّس الذكي غير متاح. إن كنت ترى أن هذا خطأ فافتح قضية على GitHub.",
@@ -454,31 +428,5 @@ export const platformAr: PlatformTx = {
     resourcesText: "كل خريطة دورة ترتبط بأفضل الفيديوهات والكتب والتوثيق الرسمي المجاني، وتعرض المصادر الخارجية وأدلة الشهادات أسعارها الحقيقية.",
     ctaTitle: "مهارتك التالية على بعد درس واحد",
     ctaText: "انضم إلى متعلمين يبنون مهارات حقيقية — مجاناً ومفتوح المصدر ومصمم لك.",
-  },
-  pricing: {
-    eyebrow: "الأسعار",
-    title: "التعلّم يجب أن يكون متاحاً للجميع",
-    subtitle: "كل الدورات والدروس والتمارين مجانية للأبد. برو يفتح المزيد من الذكاء الاصطناعي والميزات المتقدمة — ويموّل المشروع مفتوح المصدر.",
-    monthly: "شهري",
-    yearly: "سنوي",
-    save: "وفّر 30٪",
-    perMonth: "/شهر",
-    billedYearly: "تُدفع سنوياً",
-    current: "خطتك الحالية",
-    getStarted: "ابدأ التعلم مجاناً",
-    upgrade: "انضم لقائمة انتظار برو",
-    teams: "تواصل معنا",
-    comingSoon: "قريباً",
-    plans: [
-      { id: "free", name: "مجاني", price: 0, desc: "كل ما تحتاجه للتعلم.", features: ["كل الدورات والدروس", "تمارين برمجية تفاعلية", "اختبارات وتتبع التقدم", "ملاحظات متزامنة مع حسابك", "مدرّس ذكي — 20 سؤالاً يومياً"] },
-      { id: "pro", name: "برو", price: 6, desc: "للمتعلمين الجادين.", features: ["كل ما في المجاني", "مدرّس ذكي — 200 سؤال يومياً", "اختبارات تدريبية مولّدة بالذكاء الاصطناعي", "شهادات قابلة للتنزيل", "وصول مبكر للمسارات الجديدة"] },
-      { id: "teams", name: "الفرق والمدارس", price: -1, desc: "للفصول الدراسية والمعسكرات.", features: ["كل ما في برو", "لوحة تقدم للمجموعات", "مسارات تعلم مخصصة", "تسجيل دخول موحد وفواتير"] },
-    ],
-    faqTitle: "أسئلة شائعة",
-    faq: [
-      { q: "هل ستبقى الدورات مجانية؟", a: "نعم. كل الدروس والتمارين والاختبارات مجانية ومفتوحة المصدر (MIT). برو يضيف فقط سعة إضافية للذكاء الاصطناعي وميزات مريحة." },
-      { q: "هل أحتاج إلى حساب؟", a: "لا. يمكنك التعلم كزائر — يُحفظ تقدمك على جهازك. الحساب يزامنه عبر الأجهزة ويفعّل المدرّس الذكي." },
-      { q: "هل العربية مدعومة بالكامل؟", a: "كل الدروس والاختبارات والواجهة بالكامل متاحة بالعربية مع تخطيط كامل من اليمين لليسار." },
-    ],
   },
 };

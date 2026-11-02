@@ -6,7 +6,7 @@
 import { API_URL as API } from "./site";
 const KEY = "imb-anon";
 
-export type EventName = "lesson_start" | "lesson_done" | "ai_question" | "auth" | "pricing_view" | "pro_click";
+export type EventName = "lesson_start" | "lesson_done" | "ai_question" | "auth";
 
 export function track(name: EventName, meta?: string): void {
   if (typeof window === "undefined" || navigator.doNotTrack === "1") return;
