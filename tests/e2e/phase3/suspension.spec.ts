@@ -139,7 +139,7 @@ describe("course certificate card", () => {
 describe("AI tutor", () => {
   async function askFirstSuggestion(t: OpenedPage, lang: "en" | "ar") {
     const tx = translations[lang];
-    await t.page.getByRole("tab", { name: tx.player.tabAi }).click();
+    await t.page.getByRole("button", { name: tx.player.tabAi }).click();
     await t.page.getByRole("button", { name: tx.ai.suggestions[0] }).last().click();
   }
 

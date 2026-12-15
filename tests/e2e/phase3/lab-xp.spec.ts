@@ -14,13 +14,19 @@ import { after, before, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import type { Server } from "node:http";
 import type { Browser, Page } from "playwright";
+import { loadLesson } from "../../../data/lessons";
 import { type MockWorker, defaultWorker, eventually, launchBrowser, openPage, startSite } from "./harness";
 
 let server: Server;
 let origin: string;
 let browser: Browser;
 
+/** The lesson, at its lab's scene (a lesson is a film; `#sec-<index>` opens a section's scene). */
+let labPath: string;
+
 before(async () => {
+  const lesson = await loadLesson("cyber-security", "python");
+  labPath = `/learn/cyber-security/python/#sec-${lesson!.sections.findIndex((s) => s.type === "lab" && s.id === "failed-logins")}`;
   ({ server, origin } = await startSite());
   browser = await launchBrowser();
 });
@@ -56,7 +62,7 @@ describe("lab XP on the lesson page", () => {
   it("a pass made while signed in: a guest sees neither line, a signed-in learner the 'checked on the server' note", async () => {
     // Recorded by a signed-in session without guest XP (graded in the browser): 0 in the guest awards.
     const storage = { "imb-labs-v1": JSON.stringify({ [REF]: 1_760_000_000_000 }), "imb-labs-guest-xp-v1": JSON.stringify({ [REF]: 0 }) };
-    const guest = await openPage(browser, origin, `/learn/${LESSON}/`, { storage });
+    const guest = await openPage(browser, origin, labPath, { storage });
     try {
       await labBlock(guest.page).getByText("Passed", { exact: true }).first().waitFor();
       await guest.page.waitForTimeout(300);
@@ -66,7 +72,7 @@ describe("lab XP on the lesson page", () => {
     } finally {
       await guest.close();
     }
-    const member = await openPage(browser, origin, `/learn/${LESSON}/`, { storage, signedIn: true });
+    const member = await openPage(browser, origin, labPath, { storage, signedIn: true });
     try {
       await eventually(async () => assert.match(await labBlock(member.page).innerText(), /XP is earned when the exercise is checked on the server/));
     } finally {
@@ -75,13 +81,13 @@ describe("lab XP on the lesson page", () => {
   });
 
   it("a guest pass: 'You earned 15 XP' for the guest; signed in, the note until the Worker awards it", async () => {
-    const guest = await openPage(browser, origin, `/learn/${LESSON}/`, { storage: GUEST_PASS });
+    const guest = await openPage(browser, origin, labPath, { storage: GUEST_PASS });
     try {
       await eventually(async () => assert.match(await labBlock(guest.page).innerText(), /You earned 15 XP/));
     } finally {
       await guest.close();
     }
-    const unverified = await openPage(browser, origin, `/learn/${LESSON}/`, { storage: GUEST_PASS, signedIn: true, worker: worker({ bonus: 0, awarded: false }) });
+    const unverified = await openPage(browser, origin, labPath, { storage: GUEST_PASS, signedIn: true, worker: worker({ bonus: 0, awarded: false }) });
     try {
       await unverified.page.waitForFunction(() => localStorage.getItem("imb-labs-server-v1") !== null);
       await eventually(async () => assert.match(await labBlock(unverified.page).innerText(), /XP is earned when the exercise is checked on the server/));
@@ -90,7 +96,7 @@ describe("lab XP on the lesson page", () => {
     } finally {
       await unverified.close();
     }
-    const awarded = await openPage(browser, origin, `/learn/${LESSON}/`, { storage: GUEST_PASS, signedIn: true, worker: worker({ bonus: 0, awarded: true }) });
+    const awarded = await openPage(browser, origin, labPath, { storage: GUEST_PASS, signedIn: true, worker: worker({ bonus: 0, awarded: true }) });
     try {
       await eventually(async () => assert.match(await labBlock(awarded.page).innerText(), /You earned 15 XP/));
       assert.doesNotMatch(await labBlock(awarded.page).innerText(), /checked on the server/);

@@ -111,19 +111,18 @@ function clean(s: Session) {
   assert.deepEqual(s.blocked, [], "hermetic: nothing left loopback or the Worker origin");
 }
 
-/** Desktop navbar: open the account menu, press "Sign out". */
+/** Film bar: open the account menu, press "Sign out". */
 async function signOutFromMenu(page: Page) {
   await page.getByRole("button", { name: TEST_USER.name }).click();
   await page.getByRole("button", { name: nav.signOut }).click();
 }
 
-/** Home page, no token, and the navbar offers "Log in" (inside the menu sheet on phones). */
-async function expectSignedOutAtHome(s: Session, mobile = false) {
+/** Home page, no token, and the bar offers "Log in". */
+async function expectSignedOutAtHome(s: Session) {
   await eventually(async () => {
     assert.equal(new URL(s.page.url()).pathname, "/");
     assert.equal(await savedToken(s.page), null);
   }, 10_000);
-  if (mobile) await s.page.getByRole("button", { name: nav.menu }).click();
   await s.page.getByRole("link", { name: nav.login }).first().waitFor();
 }
 
@@ -141,13 +140,12 @@ describe("signing out", () => {
     }
   });
 
-  it("the mobile menu's Sign out does the same", async () => {
+  it("on a phone, the account menu's Sign out does the same", async () => {
     const s = await session({ viewport: { width: 390, height: 844 } });
     try {
       await s.page.goto(`${origin}/dashboard/`);
-      await s.page.getByRole("button", { name: nav.menu }).click();
-      await s.page.getByRole("button", { name: nav.signOut }).click();
-      await expectSignedOutAtHome(s, true);
+      await signOutFromMenu(s.page);
+      await expectSignedOutAtHome(s);
       assert.deepEqual(s.logouts, [`Bearer ${TEST_TOKEN}`]);
       clean(s);
     } finally {

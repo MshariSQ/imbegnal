@@ -5,6 +5,8 @@ import { getCourseOutline, getCurriculum, recommendedChallenges } from "@/lib/ca
 import { coursePathLinks } from "@/lib/career-paths";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import CourseOverview from "@/components/learn/CourseOverview";
+import CourseFilm from "@/components/film/pages/CourseFilm";
+import { filmCatalog } from "@/lib/film/data";
 
 export const dynamicParams = false;
 
@@ -36,6 +38,7 @@ export default async function CoursePage({ params }: Props) {
   const curriculum = getCurriculum(track);
   if (!course || !curriculum) notFound();
   const outline = await getCourseOutline(track);
+  const catalog = await filmCatalog();
   const challenges = recommendedChallenges(track, undefined, 6);
   const workload = `PT${Math.max(1, Math.round(curriculum.estimatedHours))}H`;
 
@@ -67,14 +70,21 @@ export default async function CoursePage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <CourseOverview
-        trackId={track}
+      <CourseFilm
+        course={catalog.courses.find((c) => c.id === track)!}
         curriculum={curriculum}
-        lessons={outline}
-        challenges={challenges}
-        courseTracks={courses.map((c) => c.id)}
         paths={coursePathLinks(track)}
-      />
+        others={catalog.courses.map((c) => ({ id: c.id, icon: c.icon, title: c.title, after: c.after }))}
+      >
+        <CourseOverview
+          trackId={track}
+          curriculum={curriculum}
+          lessons={outline}
+          challenges={challenges}
+          courseTracks={courses.map((c) => c.id)}
+          paths={coursePathLinks(track)}
+        />
+      </CourseFilm>
     </>
   );
 }

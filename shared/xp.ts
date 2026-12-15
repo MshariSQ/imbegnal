@@ -26,7 +26,7 @@ export interface XpSection {
  * components award it: components/lesson/LessonView.tsx calls onSectionPassed once per
  * section, for an exercise (ExerciseBlock only offers "Check" when it has tests) or a
  * quiz (QuizBlock passes once every question is answered, so it needs one), and
- * components/learn/LessonPlayer.tsx adds XP.exercise or XP.quiz. Lab sections are not
+ * components/film/pages/LessonFilm.tsx adds XP.exercise or XP.quiz. Lab sections are not
  * counted: for signed-in learners the Worker awards their XP (xp_ledger).
  */
 export function lessonMaxBonus(sections: readonly XpSection[]): number {

@@ -43,6 +43,12 @@ const fakeJwt = () => {
   return `${b64({ alg: "none" })}.${b64({ sub: "u1", username: "tester", name: "Test User", avatar: "", exp: Math.floor(Date.now() / 1000) + 3600 })}.sig`;
 };
 
+/** A lesson is a film: its labs are scenes, opened by the lesson section's hash (`#sec-<index>`). */
+async function labUrl(track: string, lesson: string, lab: string) {
+  const index = (await loadLesson(track, lesson))!.sections.findIndex((s) => s.type === "lab" && s.id === lab);
+  return `${site.url}/learn/${track}/${lesson}/#sec-${index}`;
+}
+
 test("there are course pages to test (every roadmap with lessons)", () => {
   assert.ok(courses.length >= 8);
 });
@@ -109,7 +115,7 @@ test("Try in Code Lab links on the course page match shared/links", async () => 
 
 test("a lab block shows its passed state and sample solution only after the lab is passed", async () => {
   const ref = "cyber-security/python/failed-logins";
-  const url = `${site.url}/learn/cyber-security/python/`;
+  const url = await labUrl("cyber-security", "python", "failed-logins");
   const fresh = await newPage(browser, site.url);
   try {
     await fresh.page.goto(url);
@@ -137,7 +143,9 @@ test("a lab block shows its passed state and sample solution only after the lab 
     await block.getByText("Sample solution").click();
     assert.ok(await block.locator("pre code").last().isVisible());
     // the Practice panel agrees
+    await passed.page.evaluate(() => { location.hash = "practice"; });
     const panel = passed.page.locator('section[aria-labelledby="practice-title"]');
+    await panel.waitFor();
     assert.match(await panel.innerText(), /Passed/);
     // the course page chip too
     await passed.page.goto(`${site.url}/learn/cyber-security/`);
@@ -155,7 +163,7 @@ test("a lab passed in the browser while signed in shows Passed but no XP, with t
   for (const lang of LANGS) {
     const w = await newPage(browser, site.url, { lang, storage });
     try {
-      await w.page.goto(`${site.url}/learn/cyber-security/python/`);
+      await w.page.goto(await labUrl("cyber-security", "python", "failed-logins"));
       const block = w.page.locator('section[aria-labelledby="lab-failed-logins"]');
       await block.getByText(lang === "en" ? "Passed" : curriculumAr.curriculum.labPassedBadge, { exact: true }).first().waitFor();
       const text = await block.innerText();
@@ -207,7 +215,7 @@ test("dashboard total XP: the study store's XP for guests, plus the Worker's lab
     assert.match(auth, /^Bearer /);
     assert.ok(progressCalls >= 1);
     // The server's passes are merged: the lesson's lab block now shows it passed, with XP earned.
-    await signedIn.page.goto(`${site.url}/learn/cyber-security/python/`);
+    await signedIn.page.goto(await labUrl("cyber-security", "python", "failed-logins"));
     const block = signedIn.page.locator('section[aria-labelledby="lab-failed-logins"]');
     await block.getByText("Passed", { exact: true }).first().waitFor();
     assert.match(await block.innerText(), /You earned 15 XP/);
@@ -220,13 +228,15 @@ test("dashboard total XP: the study store's XP for guests, plus the Worker's lab
 test("lesson pages: Practice panel above completion, Open in Code Lab next to runnable demos", async () => {
   const { page, context, problems } = await newPage(browser, site.url);
   try {
-    await page.goto(`${site.url}/learn/cyber-security/python/`);
+    await page.goto(`${site.url}/learn/cyber-security/python/#practice`);
     await page.waitForSelector("#practice-title");
     const practiceBox = (await page.locator("#practice-title").boundingBox())!;
     const markDone = (await page.getByRole("button", { name: "Mark lesson complete" }).boundingBox())!;
     assert.ok(practiceBox.y < markDone.y, "Practice panel sits above the completion button");
     const lesson = (await loadLesson("cyber-security", "python"))!;
     const p = resolvePractice("cyber-security", "python", lesson.sections, [], curricula["cyber-security"]);
+    await page.getByRole("button", { name: "Mark lesson complete" }).click();
+    await page.waitForFunction(() => !!JSON.parse(localStorage.getItem("imb-study-v1") ?? "{}").lessons?.["cyber-security/python"]?.done);
     for (const d of p.demos) assert.ok((await page.locator(`a[href="${d.href}"]`).count()) >= 1, `Open in Code Lab for section ${d.section}`);
     assertNoProblems(problems);
   } finally {
@@ -363,7 +373,9 @@ for (const lang of LANGS) {
         try {
           await page.goto(site.url + path);
           await page.waitForSelector("main");
-          await page.locator("main").scrollIntoViewIfNeeded();
+          await page.waitForSelector(".film-track .spacer", { state: "attached" });
+          // On a course page: the content after the film, not the film fading above it.
+          await page.evaluate(() => document.getElementById("after")?.scrollIntoView({ behavior: "instant" }));
           await page.waitForTimeout(600);
           assert.deepEqual(await axeSeriousViolations(page), [], `${path} ${lang} ${theme}`);
           assertNoProblems(problems);

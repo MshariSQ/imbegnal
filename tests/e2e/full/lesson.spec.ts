@@ -22,7 +22,9 @@ describe("lesson → Code Lab → pass", { timeout: 180_000 }, () => {
     const user = await newUser("lesson");
     const s = await openSession(user);
     try {
-      await s.page.goto(`${SITE}/learn/${TRACK}/${LESSON}/`);
+      // A lesson is a film: the lab is the scene behind its section's hash.
+      const labUrl = `${SITE}/learn/${TRACK}/${LESSON}/#sec-${lesson!.sections.indexOf(lab)}`;
+      await s.page.goto(labUrl);
       const block = s.page.locator(`section[aria-labelledby="lab-${LAB}"]`);
       await block.waitFor();
       // codeLabHref() percent-encodes the ref ("networking%2Fip-subnetting%2Fcidr-calc").
@@ -44,7 +46,7 @@ describe("lesson → Code Lab → pass", { timeout: 180_000 }, () => {
       await banner.waitFor({ timeout: 120_000 });
       assert.match(await s.page.getByTestId("xp").innerText(), /15/);
 
-      await s.page.goto(`${SITE}/learn/${TRACK}/${LESSON}/`);
+      await s.page.goto(labUrl);
       await block.getByText("Passed").waitFor();
       assert.deepEqual(s.errors, []);
     } finally {
@@ -57,7 +59,7 @@ describe("lesson → Code Lab → pass", { timeout: 180_000 }, () => {
     const s = await openSession(null);
     try {
       await s.page.goto(`${SITE}/learn/${TRACK}/`);
-      assert.match(await s.page.locator("h1").first().innerText(), new RegExp(title));
+      assert.match(await s.page.locator("h1#course-title").innerText(), new RegExp(title));
       await s.page.goto(`${SITE}/code-lab/?ex=${TRACK}/${LESSON}/${LAB}`);
       await s.page.getByTestId("task-panel").first().waitFor();
       assert.match(await s.page.getByTestId("task-panel").first().innerText(), new RegExp(title));

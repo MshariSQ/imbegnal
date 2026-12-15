@@ -3,6 +3,8 @@ import { careerPaths } from "@/data/career-paths";
 import { pathSummaries } from "@/lib/career-paths-server";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
 import CareerPathsGrid from "@/components/paths/CareerPathsGrid";
+import PathsFilm from "@/components/film/pages/PathsFilm";
+import { filmCatalog } from "@/lib/film/data";
 
 const title = "Career paths";
 // From data/career-paths.ts, so a new path updates it; about 160 characters (search snippets cut longer text).
@@ -28,7 +30,9 @@ export default async function RoadmapsPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <CareerPathsGrid paths={paths} />
+      <PathsFilm paths={(await filmCatalog()).paths}>
+        <CareerPathsGrid paths={paths} />
+      </PathsFilm>
     </>
   );
 }

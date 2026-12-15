@@ -3,6 +3,8 @@ import { pageOpenGraph } from "@/lib/site";
 import { courses, trackTitle } from "@/lib/catalog";
 import { getCourseOutline } from "@/lib/catalog-server";
 import CourseCatalog, { type CatalogCourse } from "@/components/learn/CourseCatalog";
+import CoursesFilm from "@/components/film/pages/CoursesFilm";
+import { filmCatalog } from "@/lib/film/data";
 
 const title = "Courses";
 // Track names come from roadmaps[]: a rename (or a new track with lessons) updates this text.
@@ -28,5 +30,9 @@ export default async function LearnPage() {
       };
     })
   );
-  return <CourseCatalog courses={data} />;
+  return (
+    <CoursesFilm catalog={await filmCatalog()}>
+      <CourseCatalog courses={data} />
+    </CoursesFilm>
+  );
 }

@@ -57,7 +57,7 @@ const fakeJwt = () => {
 
 /**
  * The export is prerendered in English and the pre-paint script sets <html lang/dir> at once; the
- * Arabic text arrives when React re-renders after hydration. Wait for both (the navbar's Courses link
+ * Arabic text arrives when React re-renders after hydration. Wait for both (the site menu's Courses link
  * is rendered by React in the stored language).
  */
 async function waitForLang(page: import("playwright").Page, lang: "en" | "ar") {
@@ -154,7 +154,8 @@ for (const lang of LANGS) {
       // Skills and job titles are in the hero too (before the courses on a phone)
       for (const skill of s.skills) assert.ok(hero.includes(skill[lang]), `skill ${skill[lang]}`);
       for (const job of s.jobs) assert.ok(hero.includes(job[lang]), `job ${job[lang]}`);
-      // The navbar highlights Career paths on a role page
+      // The site menu highlights Career paths on a role page
+      await page.getByRole("button", { name: tx(lang).nav.menu }).click();
       assert.equal(await page.getByRole("navigation", { name: "Main" }).locator('a[href="/roadmaps/"]').first().getAttribute("aria-current"), "page");
       // Breadcrumb: the role is the current page, the category is not
       const current = page.locator("section[aria-labelledby=path-title] nav [aria-current]");
@@ -266,7 +267,8 @@ for (const lang of LANGS) {
       const h1 = page.locator("h1");
       await h1.filter({ hasText: trackName(track, lang) }).waitFor({ timeout: 10_000 });
       assert.ok((await h1.innerText()).includes(T.mapEyebrow), "retitled Course map");
-      // The navbar files a course map under Courses, not Career paths
+      // The site menu files a course map under Courses, not Career paths
+      await page.getByRole("button", { name: tx(lang).nav.menu }).click();
       const mainNav = page.getByRole("navigation", { name: "Main" });
       assert.equal(await mainNav.locator('a[href="/courses/"]').first().getAttribute("aria-current"), "page");
       assert.equal(await mainNav.locator('a[href="/roadmaps/"]').first().getAttribute("aria-current"), null);

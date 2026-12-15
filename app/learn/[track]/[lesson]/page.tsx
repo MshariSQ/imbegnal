@@ -5,7 +5,8 @@ import { getCourseOutline } from "@/lib/catalog-server";
 import { loadLesson } from "@/data/lessons";
 import { NODE_DATA } from "@/data/roadmap-nodes";
 import { SITE_URL, pageOpenGraph } from "@/lib/site";
-import LessonPlayer from "@/components/learn/LessonPlayer";
+import LessonFilm from "@/components/film/pages/LessonFilm";
+import { curriculumAr } from "@/lib/i18n-curriculum";
 
 export const dynamicParams = false;
 
@@ -57,9 +58,10 @@ export default async function LessonPage({ params }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <LessonPlayer
+      <LessonFilm
         trackId={track}
         trackIcon={course.roadmap.icon}
+        trackTitle={{ en: course.roadmap.title, ar: curriculumAr.curriculum.tracks[track as keyof typeof curriculumAr.curriculum.tracks]?.title ?? course.roadmap.title }}
         lesson={lesson}
         outline={outline.map(({ lessonId, title, minutes, module }) => ({ lessonId, title, minutes, module }))}
         practice={practice}

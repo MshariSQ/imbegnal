@@ -1,8 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Tajawal } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/film/SiteChrome";
 import { LangProvider } from "@/lib/lang-context";
 import { PRE_PAINT_SCRIPT } from "@/lib/theme";
 import { SITE_URL, buildCsp } from "@/lib/site";
@@ -78,9 +77,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-bg text-fg">
         <LangProvider>
           <ClientLayout>
-            <Navbar />
-            <div className="flex-1">{children}</div>
-            <Footer />
+            <SiteChrome>{children}</SiteChrome>
           </ClientLayout>
         </LangProvider>
       </body>

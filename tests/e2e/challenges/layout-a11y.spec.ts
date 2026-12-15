@@ -72,6 +72,9 @@ describe("accessibility (axe-core: zero serious/critical)", () => {
         try {
           await READY["/challenges/"](list.page);
           await list.page.locator('button[aria-controls="ctf-more-filters"]').click();
+          // the list itself, not the film fading above it
+          await list.page.evaluate(() => document.getElementById("after")?.scrollIntoView({ behavior: "instant" }));
+          await list.page.waitForTimeout(300);
           const found = await seriousViolations(list.page);
           assert.equal(found.length, 0, `list ${lang} ${theme}\n${describeViolations(found)}`);
         } finally {
