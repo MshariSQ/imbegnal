@@ -42,7 +42,7 @@ export default function CourseFilm({ course: c, curriculum, paths, others, child
       { id: "title", vh: 1.3, chapter: t("الكورس", "Course"), layout: "center", eyebrow: `${w.level(c.level)} · ${esc(c.duration)}`, title: `${c.icon} ${esc(lx(c.title))}`, sub: esc(lx(c.description)),
         html: stats([[c.lessons.length, t("درس", "lessons")], [hours, t("ساعة", "hours")], [exercises, t("تمرين", "exercises")], [quizzes, t("اختبار", "quizzes")], [pct, t("٪ خلصت", "% done")]]),
         actions: resume ? [{ label: `${startedKey ? t("كمّل", "Continue") : t("ابدأ الكورس", "Start the course")} ${GO}`, href: lessonHref(resume.id), primary: true }, { label: t("خريطة الكورس", "Course map"), href: `/roadmaps/${c.id}/` }] : undefined,
-        art: (a, p) => a.rain(0.35 * (1 - p * 0.5)), update: (p, h) => countUp(p, h, 0.5) },
+        art: (a, p) => a.rain(0.35 * (1 - p * 0.5)), update: (_, h) => countUp(h) },
       { id: "learn", vh: 1.3, chapter: t("وش بتتعلم", "What you learn"), layout: "quiz", eyebrow: t("في نهاية الكورس", "By the end of the course"), title: t("وش بتتعلم", "What you will learn"),
         html: `<div class="likes">${curriculum.objectives.map((o) => `<div>✓ ${esc(lx(o))}</div>`).join("")}</div>${textPrereqs.length ? `<p class="note">${t("قبل تبدأ", "Before you start")}: ${textPrereqs.map(esc).join(" · ")}</p>` : ""}`,
         art: (a) => { a.stars(); a.rain(0.06, 0.5); },

@@ -113,8 +113,14 @@ export function typeCode(p: number, head: HTMLElement) {
   });
 }
 
-/** Numbers that count up as a scene opens (for elements with data-n). */
-export function countUp(p: number, head: HTMLElement, from = 0.4) {
-  head.querySelectorAll<HTMLElement>("[data-n]").forEach((b) => { b.textContent = String(Math.round(Number(b.dataset.n) * Math.min(1, from + p * 2))); });
+/** Numbers that count up when their scene first shows (elements with data-n); always ends on the real number. */
+export function countUp(head: HTMLElement) {
+  const now = performance.now();
+  const start = Number((head.dataset.countFrom ??= String(now)));
+  const k = Math.min(1, (now - start) / 900);
+  head.querySelectorAll<HTMLElement>("[data-n]").forEach((b) => {
+    const text = String(Math.round(Number(b.dataset.n) * k));
+    if (b.textContent !== text) b.textContent = text;
+  });
 }
 export const stats = (rows: [number, string][]) => `<div class="stats">${rows.map(([n, l]) => `<div><b data-n="${n}">0</b><span>${esc(l)}</span></div>`).join("")}</div>`;

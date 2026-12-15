@@ -23,7 +23,7 @@ export default function HomeFilm({ catalog }: { catalog: FilmCatalog }) {
       { id: "intro", vh: 1.4, chapter: t("البداية", "Start"), layout: "center", big: true, title: "IMBEGNAL", sub: t("تعلّم التقنية بالتطبيق. مجاناً، وبالعربي والإنجليزي.", "Learn tech by doing. Free, in Arabic and English."),
         html: stats([[D.courses.length, t("كورس", "courses")], [totalLessons, t("درس", "lessons")], [D.challenges.length, t("تحدي", "challenges")], [D.paths.length, t("مسار", "paths")]]),
         actions: signedIn ? [{ label: `${t("كمّل من وين وقفت", "Continue where you left off")} ${GO}`, href: "/dashboard/", primary: true }] : undefined,
-        art: (a, p) => a.rain(0.5 * (1 - p * 0.6)), update: (p, h) => countUp(p, h) },
+        art: (a, p) => a.rain(0.5 * (1 - p * 0.6)), update: (_, h) => countUp(h) },
       { id: "courses", vh: 2.2, chapter: t("الكورسات", "Courses"), eyebrow: `01 · ${t("الكورسات", "Courses")}`, title: t(`${D.courses.length} كورس، من الأساسيات للاحتراف`, `${D.courses.length} courses, from the basics to pro`), sub: t("اضغط على أي كورس وادخل فلمه.", "Click any course to enter its film."),
         actions: [{ label: `${t("كل الكورسات", "All courses")} ${GO}`, href: "/courses/" }], art: (a, p) => { a.stars(); a.cards(courseCards, p); } },
       { id: "lab", vh: 2.0, chapter: t("مختبر الكود", "Code Lab"), eyebrow: `02 · ${t("مختبر الكود", "Code Lab")}`, title: t("اكتب الكود وشغّله في المتصفح", "Write code and run it in the browser"), sub: t("واختبارات تصحح شغلك على طول.", "With tests that check your work right away."),
